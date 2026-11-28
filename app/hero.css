@@ -47,6 +47,7 @@
 .pk-feature-content{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pk-feature-content h2{font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:-1px;line-height:1.2;margin:0 0 4px}
 .pk-feature-content p{font-size:12px;color:#7b826e;margin:0;line-height:1.7}
+.pk-feature-price{display:block;margin-top:6px;font-size:16px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
 .pk-feature-controls{display:flex;gap:7px}.pk-feature-controls>button{display:grid;place-items:center;background:transparent;border:1px solid #cdd5c0;color:#425b37;border-radius:50%;width:35px;height:35px;transition:background .2s,transform .2s;flex-shrink:0}.pk-feature-controls>button:hover{background:#e8edde;transform:translateY(-1px)}
 .pk-product-selector{display:flex;align-items:center;gap:12px;margin-top:15px;padding-top:12px;border-top:1px solid #dce2d1}
 .pk-product-selector>button{flex:1;min-width:0;display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 0;border:0;background:transparent;color:#8e9680;transition:color .2s}

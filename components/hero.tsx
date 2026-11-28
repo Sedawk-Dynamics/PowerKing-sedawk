@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Leaf, Pause, Play, Sprout, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { formatPrice, getProductPrice } from '@/lib/pricing';
 
 type Product = { name: string; file: string; category: string; note: string; color: string };
 
@@ -15,6 +16,7 @@ export function Hero({ products }: { products: Product[] }) {
   const reduced = useReducedMotion();
   const stopped = paused || hovered || focused || !!reduced;
   const product = products[active];
+  const price = getProductPrice(product.name);
 
   useEffect(() => {
     if (stopped) return;
@@ -111,7 +113,7 @@ export function Hero({ products }: { products: Product[] }) {
         <div className="pk-feature-card">
           <div className="pk-feature-meta"><span className="pk-feature-category">{product.category}</span><span className="pk-feature-count">{String(active + 1).padStart(2, '0')} <span>/ {String(products.length).padStart(2, '0')}</span></span></div>
           <div className="pk-feature-content">
-            <div aria-live={stopped ? 'polite' : 'off'} aria-atomic="true"><h2>{product.name} Powder</h2><p>{product.note}</p></div>
+            <div aria-live={stopped ? 'polite' : 'off'} aria-atomic="true"><h2>{product.name} Powder</h2><p>{product.note}</p><span className="pk-feature-price">{price === undefined ? 'Enquire for pricing' : formatPrice(price)}</span></div>
             <div className="pk-feature-controls">
               <button type="button" onClick={() => select(active - 1)} aria-label="Previous featured powder"><ChevronLeft size={19} /></button>
               <button type="button" onClick={() => select(active + 1)} aria-label="Next featured powder"><ChevronRight size={19} /></button>
