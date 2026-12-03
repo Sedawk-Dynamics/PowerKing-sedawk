@@ -1,0 +1,183 @@
+/* ==========================================================================
+   "Spice market" theme: the vibrant, moving colour layer. Emerald from the
+   logo leaf, saffron/chilli/berry from the powders, warm ivory underneath.
+   Loaded last so it can restyle surfaces the base sheets painted.
+   ========================================================================== */
+
+:root {
+  --emerald: #0b6b45;
+  --emerald-bright: #12a150;
+  --leaf: #2fb35f;
+  --saffron: #ff9f1c;
+  --marigold: #ffc23d;
+  --chilli: #ff4d2e;
+  --berry: #d6336c;
+  --spice: linear-gradient(100deg, #ff9f1c 0%, #ff4d2e 38%, #d6336c 68%, #ff9f1c 100%);
+  --spice-bar: linear-gradient(90deg, #2fb35f, #ffc23d 30%, #ff9f1c 50%, #ff4d2e 72%, #d6336c);
+  --fresh: linear-gradient(120deg, #0b6b45, #12a150 55%, #0b6b45);
+}
+
+::selection { background: #ffc23d; color: #063f2c; }
+@keyframes spice-shift { to { background-position: 100% 0; } }
+@keyframes spice-loop { to { background-position: 300% 0; } }
+
+/* ---------- Living gradient on every italic accent ---------- */
+h1 em, h2 em, .scroll-words .is-highlight .scroll-word, .process-number {
+  background: var(--spice) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: spice-shift 7s ease-in-out infinite alternate;
+}
+.business h2 em, .story-art-title em {
+  background: linear-gradient(100deg, #ffe066, #ffb020 45%, #ff8a1f 70%, #ffe066) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: spice-shift 6s ease-in-out infinite alternate;
+}
+.pk-hero h1 em::after { border-top-color: #ff9f1c99; }
+.eyebrow { color: #e8590c; }
+.eyebrow > span { background: var(--chilli); }
+
+/* ---------- Bars and chrome ---------- */
+.scroll-progress { background: var(--spice-bar); height: 4px; }
+.announcement { background: linear-gradient(90deg, #063f2c, #0b6b45 25%, #0e8754 50%, #0b6b45 75%, #063f2c) 0 0 / 300% 100%; animation: spice-shift 9s ease-in-out infinite alternate; }
+.announcement svg { color: #ffc23d; }
+.nav-indicator { background: var(--spice-bar); height: 3px; }
+header nav a:hover { color: #e8590c; }
+header nav a[aria-current] { color: var(--emerald); }
+
+/* ---------- Buttons ---------- */
+.button-primary, .pk-hero-actions .button {
+  color: #fff; background: linear-gradient(120deg, #0b6b45, #13a85a 50%, #0b6b45) 0 0 / 220% 100%;
+  box-shadow: 0 10px 26px #0b6b4538; transition: background-position .6s ease, transform .25s, box-shadow .3s;
+}
+.button-primary:hover, .pk-hero-actions .button:hover { background: linear-gradient(120deg, #0b6b45, #13a85a 50%, #0b6b45) 100% 0 / 220% 100%; box-shadow: 0 16px 34px #0b6b4555; }
+.gold-button, .flip-enquire {
+  color: #3b1600; background: linear-gradient(120deg, #ffc23d, #ff9f1c 50%, #ff7a1a) 0 0 / 200% 100%;
+  box-shadow: 0 10px 26px #ff9f1c47; transition: background-position .5s ease, transform .25s, box-shadow .3s;
+}
+.gold-button:hover, .flip-enquire:hover { background: linear-gradient(120deg, #ffc23d, #ff9f1c 50%, #ff7a1a) 100% 0 / 200% 100%; box-shadow: 0 14px 32px #ff7a1a5c; }
+.button-outline { border-color: #f3c98f; color: var(--emerald); }
+.button-outline:hover { background: #fff1d6; border-color: var(--saffron); }
+
+/* ---------- Hero: a sunlit, colour-shifting stage ---------- */
+.pk-hero { background: var(--paper); }
+.pk-hero::before, .pk-hero::after { content: ''; position: absolute; z-index: -3; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.pk-hero::before { width: 460px; height: 460px; left: -140px; top: -120px; background: #ffd36e; opacity: .55; animation: blob 16s ease-in-out infinite alternate; }
+.pk-hero::after { width: 380px; height: 380px; left: 24%; bottom: -180px; background: #8fe0ab; opacity: .45; animation: blob 21s ease-in-out infinite alternate-reverse; }
+.pk-hero-kicker { color: #e8590c; }
+.pk-hero-kicker > span { background: var(--spice); height: 2px; }
+.pk-showcase-backdrop {
+  border-color: #ffd9a3;
+  background:
+    radial-gradient(circle at 18% 12%, #ffe2a6 0, transparent 42%),
+    radial-gradient(circle at 88% 26%, #ffd1c4 0, transparent 40%),
+    radial-gradient(circle at 50% 104%, #c4f0d3 0, transparent 52%),
+    linear-gradient(180deg, #fff5e3, #ffeccd);
+}
+.pk-accent-glow { background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 62%, transparent) 0, transparent 66%); }
+.pk-halo, .pk-halo::before { border-color: #ffb76b55; }
+.pk-backdrop-word { color: color-mix(in srgb, var(--hero-accent) 16%, transparent); }
+.pk-hero-seal .rotating-seal { color: #e8590c; border-color: #ff9f1c80; outline-color: #ff9f1c33; background: #fff8ebe6; }
+.pk-feature-card { border-color: #ffe7c2; box-shadow: 0 18px 44px #e8590c1a; }
+.pk-feature-category { color: #e8590c; }
+.pk-feature-price, .product-price { background: var(--fresh) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pk-selector-timer { background: var(--spice-bar); }
+.pk-product-selector > button.is-active > span.pk-selector-bar { background: #ffd9a3; }
+.pk-botanical { color: var(--leaf); }
+.pk-origin-symbol { color: #fff; background: var(--fresh); border-color: transparent; }
+
+/* ---------- Values strip: a colour band with rotating accents ---------- */
+.values-strip { background: linear-gradient(90deg, #fff1d6, #ffe6df 50%, #e3f6ea); border-color: #ffe0b8; }
+.values-group > div:nth-child(4n+1) svg { color: var(--emerald-bright); }
+.values-group > div:nth-child(4n+2) svg { color: var(--saffron); }
+.values-group > div:nth-child(4n+3) svg { color: var(--chilli); }
+.values-group > div:nth-child(4n+4) svg { color: var(--berry); }
+.values-dot { background: var(--spice); opacity: 1; }
+
+/* ---------- Product flip cards: saturated per-product colour ---------- */
+.flip-front { background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--product-color) 30%, #fff) 0, color-mix(in srgb, var(--product-color) 14%, #fff8ec) 70%); border-color: color-mix(in srgb, var(--product-color) 35%, #fff); }
+.flip-card:hover .flip-front { box-shadow: 0 26px 54px color-mix(in srgb, var(--product-color) 30%, transparent); }
+.flip-glow { background: radial-gradient(circle, color-mix(in srgb, var(--product-color) 55%, transparent), transparent 68%); }
+.flip-front .product-category { color: color-mix(in srgb, var(--product-color) 70%, #2a1a0a); background: #ffffffcc; border-color: color-mix(in srgb, var(--product-color) 45%, #fff); }
+.flip-hint { color: #fff; background: var(--product-color); border-color: transparent; box-shadow: 0 6px 16px color-mix(in srgb, var(--product-color) 45%, transparent); }
+.flip-front-copy { background: #fffdf8; border-top-color: color-mix(in srgb, var(--product-color) 25%, #fff); }
+.flip-more { color: #e8590c; }
+.flip-back {
+  background:
+    radial-gradient(circle at 88% 6%, color-mix(in srgb, var(--product-color) 95%, #fff) 0, transparent 46%),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--product-color) 40%, transparent) 0, transparent 50%),
+    linear-gradient(165deg, color-mix(in oklab, var(--product-color) 64%, #170c03), color-mix(in oklab, var(--product-color) 26%, #0c0602) 80%);
+}
+.carousel-progress > span { background: var(--spice-bar); }
+.carousel-bottom > p span { color: #e8590c; }
+
+/* ---------- Price list ---------- */
+.price-list { background: linear-gradient(135deg, #fff3dc, #ffeceb 55%, #e8f7ee); border-color: #ffe0b8; }
+.price-list-item { border-top-color: #f6d7ad; }
+.price-list-item::before { background: linear-gradient(90deg, #ffe6bd, #ffe0db); }
+.price-list-item:hover { color: #c2410c; }
+.price-list-item strong { color: var(--emerald); }
+.range-note button { border-bottom-color: var(--saffron); }
+
+/* ---------- Manifesto ---------- */
+.manifesto { background: radial-gradient(ellipse at 50% 0%, #ffe6bd, transparent 58%), radial-gradient(ellipse at 8% 100%, #dcf5e4, transparent 48%), radial-gradient(ellipse at 95% 90%, #ffe1e6, transparent 45%), var(--paper); }
+.manifesto::before { background: var(--spice-bar); width: 2px; }
+.manifesto-foot span { background: #fff; border-color: #ffd9a3; box-shadow: 0 6px 18px #e8590c12; }
+.manifesto-foot span:nth-child(1) svg { color: var(--emerald-bright); }
+.manifesto-foot span:nth-child(2) svg { color: var(--saffron); }
+.manifesto-foot span:nth-child(3) svg { color: var(--berry); }
+
+/* ---------- Story ---------- */
+.story-section { background: linear-gradient(160deg, #fff4e2, #ffeee6); }
+.story-art { background: radial-gradient(circle at 25% 15%, #3fd07c 0, transparent 50%), radial-gradient(circle at 85% 95%, #ffb020 0, transparent 46%), linear-gradient(160deg, #13a05a, #0b6b45 70%); }
+.story-stamp { border-color: #ffe08a99; color: #fff7e8; background: #ffffff1f; }
+.founder-note { border-left-color: var(--saffron); }
+.text-link { border-bottom-color: var(--saffron); }
+.text-link:hover { color: #e8590c; }
+
+/* ---------- Process ---------- */
+.process-line { background: var(--spice-bar); height: 2px; }
+.process-grid article:nth-of-type(1) { --step: #12a150; }
+.process-grid article:nth-of-type(2) { --step: #ff9f1c; }
+.process-grid article:nth-of-type(3) { --step: #ff4d2e; }
+.process-icon { color: var(--step); border-color: color-mix(in srgb, var(--step) 45%, #fff); background: color-mix(in srgb, var(--step) 10%, #fff); }
+.process-grid article:hover .process-icon { background: var(--step); border-color: var(--step); color: #fff; }
+.process-grid article:hover { box-shadow: 0 26px 54px color-mix(in srgb, var(--step) 22%, transparent); }
+
+/* ---------- Business: deep emerald with glowing spice light ---------- */
+.business { background: radial-gradient(circle at 8% 0%, #0e8754 0, transparent 42%), linear-gradient(135deg, #063f2c, #042a1e 72%); }
+.business-blob-one { background: #ff9f1c; opacity: .32; }
+.business-blob-two { background: #d6336c; opacity: .3; }
+.service-card { border-color: #ffffff24; background: #ffffff0a; }
+.service-card::before { background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), #ffb02040, transparent 62%); }
+.service-card:hover { border-color: #ffb02080; }
+.service-index, .service-arrow { color: #ffc23d; }
+
+/* ---------- FAQ & contact ---------- */
+.faq-item.is-open > button { color: #e8590c; }
+.faq-item.is-open .faq-icon { background: var(--spice); border-color: transparent; }
+.contact-section { background: linear-gradient(160deg, #fff1d6, #ffe9e3 55%, #e6f6ec); }
+.contact-copy > a svg { color: #e8590c; }
+form { position: relative; overflow: hidden; border-color: #ffe0b8; box-shadow: 0 26px 60px #e8590c14; }
+form::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--spice-bar); }
+.input:focus, select:focus, textarea:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px #ff9f1c2e; }
+
+/* ---------- Footer ---------- */
+footer { background: linear-gradient(180deg, var(--paper), #fff1dc); }
+.footer-wordmark { background: linear-gradient(100deg, #0b6b45 0%, #12a150 32%, #ff9f1c 46%, #ff4d2e 50%, #d6336c 54%, #12a150 68%, #0b6b45 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; }
+
+/* ---------- Floating + intro ---------- */
+.back-to-top { color: var(--emerald); }
+.intro-loader { background: radial-gradient(circle at 30% 20%, #0e8754, transparent 50%), radial-gradient(circle at 80% 85%, #6b2a10, transparent 45%), radial-gradient(ellipse at 50% 40%, #0b5a3c, #04291d 72%); }
+.intro-word span:nth-child(n+7) { color: #ffc23d; }
+.intro-line { background: var(--spice-bar); height: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  h1 em, h2 em, .scroll-words .is-highlight .scroll-word, .process-number, .business h2 em, .story-art-title em, .announcement, .pk-hero::before, .pk-hero::after { animation: none !important; }
+}
+
+/* Six products: on narrow phones keep only the active name so the selector never crowds. */
+@media (max-width: 420px) {
+  .pk-product-selector > button:not(.is-active) .pk-selector-name { display: none; }
+  .pk-product-selector > button.is-active { flex: 2.4; }
+}

@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Enhancement layer: intro curtain, powder particles, line reveals, magnetic
+   CTAs, scroll-lit manifesto, velocity marquee, card peek, WhatsApp shortcut
+   and film grain. Loaded last.
+   ========================================================================== */
+
+/* ---------- Intro curtain (first visit per session) ---------- */
+.intro-loader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; pointer-events: none; color: #fff5e0; background: radial-gradient(ellipse at 50% 40%, #0b5a3c, #04291d 72%); animation: intro-lift 1s cubic-bezier(.76, 0, .24, 1) 1.25s forwards; }
+html[data-intro="seen"] .intro-loader { display: none; }
+@keyframes intro-lift {
+  0% { transform: translateY(0); border-radius: 0; }
+  100% { transform: translateY(-105%); border-radius: 0 0 50% 50% / 0 0 18vh 18vh; visibility: hidden; }
+}
+.intro-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; animation: intro-inner-out .6s cubic-bezier(.76, 0, .24, 1) 1.15s forwards; }
+@keyframes intro-inner-out { to { transform: translateY(-40px); opacity: 0; } }
+.intro-word { display: flex; overflow: hidden; padding: 0 .06em .1em; font-family: var(--font-display), Georgia, serif; font-size: clamp(52px, 9vw, 124px); line-height: 1.1; letter-spacing: -.045em; font-variation-settings: 'SOFT' 50; }
+.intro-word span { display: inline-block; transform: translateY(110%); animation: intro-letter .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+.intro-word span:nth-child(n+7) { color: #ffc147; }
+@keyframes intro-letter { to { transform: translateY(0); } }
+.intro-line { width: min(260px, 50vw); height: 1px; background: #ffc147; transform: scaleX(0); transform-origin: left; animation: intro-line 1s cubic-bezier(.65, 0, .35, 1) .2s forwards; }
+@keyframes intro-line { to { transform: scaleX(1); } }
+.intro-tagline { font-size: 11px; letter-spacing: 3px; color: #ffe3a8; opacity: 0; animation: intro-fade .6s ease .55s forwards; }
+@keyframes intro-fade { to { opacity: 1; } }
+
+/* ---------- Hero powder dust ---------- */
+.powder-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Masked heading lines ---------- */
+.reveal-line { display: block; overflow: hidden; padding: 0 .08em .14em; margin: 0 -.08em -.14em; }
+.reveal-line-inner { display: block; will-change: transform; }
+
+/* ---------- Magnetic wrappers ---------- */
+.magnetic { display: inline-block; will-change: transform; }
+.header-cta-wrap { display: inline-flex; }
+
+/* ---------- Scroll-lit manifesto ---------- */
+.manifesto { position: relative; padding: 120px 7% 110px; text-align: center; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #f9edda, transparent 60%), var(--paper); }
+.manifesto::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 70px; background: linear-gradient(var(--line), var(--gold)); }
+.manifesto .eyebrow { justify-content: center; margin-bottom: 34px; color: #21af5f; }
+.scroll-words { max-width: 1100px; margin: 0 auto; font-family: var(--font-display), Georgia, serif; font-size: clamp(30px, 3.7vw, 56px); line-height: 1.26; letter-spacing: -.025em; color: var(--green); font-variation-settings: 'SOFT' 50; }
+.scroll-word { display: inline-block; will-change: opacity, transform; }
+.scroll-words .is-highlight .scroll-word, .scroll-words .scroll-word.is-highlight { font-style: italic; color: #e8590c; }
+.manifesto-foot { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 16px; margin-top: 50px; }
+.manifesto-foot span { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 40px; font-size: 13px; color: #188559; background: #ffffffa8; transition: border-color .3s, transform .3s; }
+.manifesto-foot span:hover { border-color: #ffb020; transform: translateY(-2px); }
+.manifesto-foot svg { color: #25c36a; }
+
+/* ---------- Velocity marquee (driven from JS) ---------- */
+.values-strip > .values-track { animation: none; will-change: transform; }
+
+/* ---------- Product card peek ---------- */
+@keyframes flip-peek { 0% { transform: rotateY(0); } 38% { transform: rotateY(-40deg); } 62% { transform: rotateY(-32deg); } 100% { transform: rotateY(0); } }
+.flip-card.is-peeking .flip-card-inner { animation: flip-peek 1.5s cubic-bezier(.22, 1, .36, 1) .9s both; }
+
+/* ---------- WhatsApp shortcut (back-to-top stacks above it) ---------- */
+.whatsapp-float { position: fixed; right: 24px; bottom: 24px; z-index: 51; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #ffffff; background: #25d366; box-shadow: 0 12px 30px #1fa85645; }
+.whatsapp-pulse { position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #25d366; animation: wa-pulse 2.6s ease-out infinite; }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.75); opacity: 0; } }
+.whatsapp-label { position: absolute; right: calc(100% + 12px); padding: 9px 14px; border-radius: 30px; white-space: nowrap; font-size: 13px; font-weight: 600; color: #fff5e4; background: var(--deep); opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.whatsapp-float:hover .whatsapp-label, .whatsapp-float:focus-visible .whatsapp-label { opacity: 1; transform: none; }
+.back-to-top { bottom: 92px; }
+
+/* ---------- Film grain ---------- */
+body::after { content: ''; position: fixed; inset: 0; z-index: 400; pointer-events: none; background: url('/grain.png'); opacity: .03; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .header-cta-wrap { display: none; }
+  .manifesto { padding: 84px 7% 76px; }
+  .manifesto-foot { margin-top: 36px; }
+  .manifesto-foot span { font-size: 12px; padding: 9px 14px; }
+  .whatsapp-float { right: 16px; bottom: 16px; width: 50px; height: 50px; }
+  .whatsapp-label { display: none; }
+  .back-to-top { bottom: 76px; }
+}
+
+/* ---------- Reduced motion ---------- */
+/* ---------- Layout fixes for the floating buttons and wordmark ---------- */
+.footer-wordmark { padding-bottom: .2em; }
+.pk-hero-story { white-space: nowrap; }
+@media (min-width: 761px) { .footer-bottom { padding-right: 84px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader { display: none; }
+  .whatsapp-pulse, .footer-wordmark, .flip-card.is-peeking .flip-card-inner { animation: none !important; }
+}
